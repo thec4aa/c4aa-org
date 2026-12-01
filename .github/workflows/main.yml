@@ -70,12 +70,24 @@ jobs:
     # the old HTML (and through it the old ?ver= asset URLs) until they expired.
     # "all" also clears minify and the object cache, which is what we want after
     # a deploy. Same key and host as the copy; the shell grant is still live.
+    # Plain ssh rather than an action: the repo only allows a short list of
+    # actions, and this way no extra third-party code gets the private key.
+    # accept-new trusts the host key on first contact, which is no weaker than
+    # the copy step. A failed ssh or wp exits non-zero and fails the step.
     - name: Flush W3 Total Cache
-      # pinned to a commit because this action gets the private key
-      uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
-      with:
-        host: ${{ secrets.SSH_HOST }}
-        username: ${{ secrets.SSH_USER }}
-        key: ${{ secrets.SSH_PRIVATE_KEY }}
-        port: ${{ secrets.SSH_PORT }}
-        script: cd ~/web && wp w3-total-cache flush all
+      timeout-minutes: 5
+      env:
+        SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        SSH_HOST: ${{ secrets.SSH_HOST }}
+        SSH_USER: ${{ secrets.SSH_USER }}
+        SSH_PORT: ${{ secrets.SSH_PORT }}
+      run: |
+        key="$RUNNER_TEMP/deploy_key"
+        trap 'rm -f "$key"' EXIT
+        install -m 600 /dev/null "$key"
+        # %b like the scp action's echo -e, so a key secret that works there works here
+        printf '%b\n' "$SSH_KEY" > "$key"
+        ssh -i "$key" -p "${SSH_PORT:-22}" \
+          -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
+          -o ConnectTimeout=30 \
+          "$SSH_USER@$SSH_HOST" 'cd ~/web && wp w3-total-cache flush all'
