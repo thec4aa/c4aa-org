@@ -12,7 +12,8 @@
     "dev:css": "sass --watch src/css:build/",
     "dev:js": "npm run build:js -- --watch",
     "dev": "concurrently -n css,js \"npm:dev:css\" \"npm:dev:js\"",
-    "trim-parent-css": "node bin/trim-parent-css.mjs"
+    "trim-parent-css": "node bin/trim-parent-css.mjs",
+    "i18n:pot": "wp i18n make-pot . languages/c4aa-org.pot --exclude=build --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/thec4aa/c4aa-org/issues\"}'"
   },
   "repository": {
     "type": "git",
