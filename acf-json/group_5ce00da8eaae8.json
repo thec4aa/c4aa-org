@@ -79,6 +79,31 @@
             "ui": 0,
             "ajax": 0,
             "placeholder": ""
+        },
+        {
+            "key": "field_6b0f185172901",
+            "label": "Content Language",
+            "name": "c4aa_content_language",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Only if the whole page is in another language. Sets the page's language for screen readers, hyphenation and search engines.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "es": "Spanish"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "English (site default)"
         }
     ],
     "location": [
@@ -113,5 +138,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1720469252
+    "modified": 1796151372
 }

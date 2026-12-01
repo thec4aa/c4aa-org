@@ -187,6 +187,29 @@ function c4aa_add_body_class_from_acf_options_on_single_or_page( $classes ) {
 }
 add_filter( 'body_class', 'c4aa_add_body_class_from_acf_options_on_single_or_page' );
 
+/**
+ * Declare the page's language on <html> when the content isn't in the site's
+ * language, so screen readers, hyphenation and search engines use the right
+ * rules. Set per post/page with the ACF "Content Language" field; empty means
+ * the site default. Pages that are only partly in another language need lang
+ * on the block wrapping that part instead.
+ */
+function c4aa_content_language_attribute( $output ) {
+	if ( ! function_exists( 'get_field' ) || ! is_singular() ) {
+		return $output;
+	}
+
+	$lang = get_field( 'c4aa_content_language', get_queried_object_id() );
+
+	// The field's choices are the real list; this only guards what reaches the attribute.
+	if ( ! is_string( $lang ) || ! preg_match( '/^[a-z]{2,3}(-[A-Z]{2})?$/D', $lang ) ) {
+		return $output;
+	}
+
+	return preg_replace( '/\blang="[^"]*"/', 'lang="' . esc_attr( $lang ) . '"', $output );
+}
+add_filter( 'language_attributes', 'c4aa_content_language_attribute' );
+
 // Adds a search form to the search results page.
 // so if you search for something and don't find it, you can search again!
 
