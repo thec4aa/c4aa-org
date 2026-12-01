@@ -462,3 +462,9 @@ add_filter( 'wp_robots', function ( $robots ) {
     }
     return $robots;
 } );
+
+// No pingbacks or trackbacks anywhere. Core's "close comments on old posts"
+// setting already refuses them on old posts, but not on recent ones or on
+// pages, attachments and CPTs, and ping_status is still stored open on many
+// posts. A filter instead of bulk-editing the rows leaves post_modified alone.
+add_filter( 'pings_open', '__return_false' );
