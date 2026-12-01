@@ -29,105 +29,38 @@ wp.domReady( () => {
 	} );
 
 	// Adding Random Rotation to Various Blocks
-	
-	wp.blocks.registerBlockStyle('core/group', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
+	const rotateRandomLabel = wp.i18n.__( 'Random Rotation', 'c4aa-org' );
+	[
+		'core/group',
+		'core/image',
+		'core/button',
+		'core/cover',
+		'core/column',
+		'core/list',
+		'core/media-text',
+		'core/paragraph',
+		'core/post-featured-image',
+		'core/quote',
+		'core/separator',
+	].forEach( ( blockName ) => {
+		wp.blocks.registerBlockStyle( blockName, {
+			name: 'rotate-random',
+			label: rotateRandomLabel,
+			isDefault: false
+		} );
 	} );
 
-	wp.blocks.registerBlockStyle('core/image', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/button', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/cover', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/column', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/list', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/media-text', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/paragraph', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/post-featured-image', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/quote', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/separator', {
-		name: 'rotate-random',
-		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	
 	// Query Loop Block Styles
 	// these cycle through background colors for the group blocks within them.
-
-	wp.blocks.registerBlockStyle('core/query', {
-		name: 'cycle-primary',
-		label: wp.i18n.__( 'Primary Cycle', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/query', {
-		name: 'cycle-primary-plus-blue',
-		label: wp.i18n.__( 'Primary + Blue', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/query', {
-		name: 'cycle-primary-plus-green',
-		label: wp.i18n.__( 'Primary + Green', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/query', {
-		name: 'cycle-primary-plus-purple',
-		label: wp.i18n.__( 'Primary + Purple', 'c4aa-org' ),
-		isDefault: false
-	} );
-
-	wp.blocks.registerBlockStyle('core/query', {
-		name: 'cycle-primary-plus-yellow',
-		label: wp.i18n.__( 'Primary + Yellow', 'c4aa-org' ),
-		isDefault: false
+	// Each __() stays a literal call so make-pot can find the strings.
+	[
+		{ name: 'cycle-primary', label: wp.i18n.__( 'Primary Cycle', 'c4aa-org' ) },
+		{ name: 'cycle-primary-plus-blue', label: wp.i18n.__( 'Primary + Blue', 'c4aa-org' ) },
+		{ name: 'cycle-primary-plus-green', label: wp.i18n.__( 'Primary + Green', 'c4aa-org' ) },
+		{ name: 'cycle-primary-plus-purple', label: wp.i18n.__( 'Primary + Purple', 'c4aa-org' ) },
+		{ name: 'cycle-primary-plus-yellow', label: wp.i18n.__( 'Primary + Yellow', 'c4aa-org' ) },
+	].forEach( ( style ) => {
+		wp.blocks.registerBlockStyle( 'core/query', { ...style, isDefault: false } );
 	} );
 });
 
