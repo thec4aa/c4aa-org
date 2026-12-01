@@ -43,11 +43,14 @@ jobs:
         ls -la ./build
 
     # The copy step below sends ./** so anything left here ends up on the
-    # server. The dependencies were only needed to build the stylesheets, and
-    # src/ is the Sass that just got compiled into build/, so neither needs
-    # to go. The scp action has no exclude option, hence the rm.
-    - name: Drop node_modules and src before the copy
-      run: rm -rf node_modules src
+    # server. The dependencies were only needed to build the stylesheets,
+    # src/ is the Sass that just got compiled into build/, and bin/, the npm
+    # manifests and the README are developer files nothing loads at runtime.
+    # The scp action has no exclude option, hence the rm. Keep this list in
+    # step with EXCLUDE in develop.yml and production-dry-run.yml; the dotfile
+    # entries there don't need an rm, since scp's ./** glob skips dotfiles.
+    - name: Drop build-only and developer files before the copy
+      run: rm -rf node_modules src bin package.json package-lock.json README.md
 
     - name: Connect to May First Shell Account
       uses: baisong/mayfirst-shell-action@v0.1.1
