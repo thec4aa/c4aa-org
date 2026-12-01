@@ -65,3 +65,17 @@ jobs:
         user: ${{ secrets.SSH_USER }}
         key: ${{ secrets.SSH_PRIVATE_KEY }}
         port: ${{ secrets.SSH_PORT }}
+
+    # The copy above doesn't touch W3 Total Cache, so cached pages kept serving
+    # the old HTML (and through it the old ?ver= asset URLs) until they expired.
+    # "all" also clears minify and the object cache, which is what we want after
+    # a deploy. Same key and host as the copy; the shell grant is still live.
+    - name: Flush W3 Total Cache
+      # pinned to a commit because this action gets the private key
+      uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        port: ${{ secrets.SSH_PORT }}
+        script: cd ~/web && wp w3-total-cache flush all
