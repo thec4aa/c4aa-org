@@ -42,15 +42,23 @@ jobs:
         echo "Checking build directory contents..."
         ls -la ./build
 
-    # The copy step below sends ./** so anything left here ends up on the
-    # server. The dependencies were only needed to build the stylesheets,
-    # src/ is the Sass that just got compiled into build/, and bin/, the npm
-    # manifests and the README are developer files nothing loads at runtime.
-    # The scp action has no exclude option, hence the rm. Keep this list in
-    # step with EXCLUDE in develop.yml and production-dry-run.yml; the dotfile
-    # entries there don't need an rm, since scp's ./** glob skips dotfiles.
-    - name: Drop build-only and developer files before the copy
-      run: rm -rf node_modules src bin package.json package-lock.json README.md
+    # The scp action copies whatever its src glob matches, and it writes the
+    # private key to __TEMP_INPUT_KEY_FILE in the workspace root before it
+    # runs scp, so sending ./** shipped the key to the server on every deploy.
+    # Staging the theme in deploy/ keeps the key out of what gets sent.
+    # Keep the excludes in step with EXCLUDE in develop.yml and
+    # production-dry-run.yml (dependencies, the Sass already compiled into
+    # build/, developer files nothing loads at runtime); /deploy/ and the key
+    # file are extra here, the latter only as a safety net.
+    - name: Stage the theme files for the copy
+      run: |
+        rsync -a \
+          --exclude=/deploy/ --exclude=/node_modules/ --exclude=/src/ --exclude=/bin/ \
+          --exclude=/.git/ --exclude=/.github/ --exclude=/.vscode/ --exclude=/.gitignore \
+          --exclude=/.nvmrc --exclude=/package.json --exclude=/package-lock.json \
+          --exclude=/README.md --exclude=/__TEMP_INPUT_KEY_FILE \
+          ./ deploy/
+        ls -la deploy
 
     - name: Connect to May First Shell Account
       uses: baisong/mayfirst-shell-action@v0.1.1
@@ -62,7 +70,7 @@ jobs:
     - name: Deploy to Server
       uses: nogsantos/ssh-scp-deploy@v1.3.0
       with:
-        src: ./**  # Transfer everything inside the build directory
+        src: ./deploy/*  # the staged theme, not the workspace (see above)
         host: ${{ secrets.SSH_HOST }}
         remote: ${{ secrets.REMOTE_TARGET }}
         user: ${{ secrets.SSH_USER }}
