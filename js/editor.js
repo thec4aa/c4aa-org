@@ -6,25 +6,25 @@ wp.domReady( () => {
 
 	wp.blocks.registerBlockStyle('core/button', {
 		name: 'high-emphasis-button',
-		label: 'High Emphasis',
+		label: wp.i18n.__( 'High Emphasis', 'c4aa-org' ),
 		isDefault: true
 	} );
 
 	wp.blocks.registerBlockStyle('core/button', {
 		name: 'low-emphasis-button',
-		label: 'Low Emphasis',
+		label: wp.i18n.__( 'Low Emphasis', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle( 'core/heading', {
 		name: 'c4aa-clipPath-heading',
-		label: 'C4AA Banner',
+		label: wp.i18n.__( 'C4AA Banner', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle( 'core/list', {
 		name: 'no-bullets',
-		label: 'No Bullets',
+		label: wp.i18n.__( 'No Bullets', 'c4aa-org' ),
 		isDefault: false
 	} );
 
@@ -32,67 +32,67 @@ wp.domReady( () => {
 	
 	wp.blocks.registerBlockStyle('core/group', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/image', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/button', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/cover', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/column', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/list', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/media-text', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/paragraph', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/post-featured-image', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/quote', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/separator', {
 		name: 'rotate-random',
-		label: 'Random Rotation',
+		label: wp.i18n.__( 'Random Rotation', 'c4aa-org' ),
 		isDefault: false
 	} );
 
@@ -102,31 +102,31 @@ wp.domReady( () => {
 
 	wp.blocks.registerBlockStyle('core/query', {
 		name: 'cycle-primary',
-		label: 'Primary Cycle',
+		label: wp.i18n.__( 'Primary Cycle', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/query', {
 		name: 'cycle-primary-plus-blue',
-		label: 'Primary + Blue',
+		label: wp.i18n.__( 'Primary + Blue', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/query', {
 		name: 'cycle-primary-plus-green',
-		label: 'Primary + Green',
+		label: wp.i18n.__( 'Primary + Green', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/query', {
 		name: 'cycle-primary-plus-purple',
-		label: 'Primary + Purple',
+		label: wp.i18n.__( 'Primary + Purple', 'c4aa-org' ),
 		isDefault: false
 	} );
 
 	wp.blocks.registerBlockStyle('core/query', {
 		name: 'cycle-primary-plus-yellow',
-		label: 'Primary + Yellow',
+		label: wp.i18n.__( 'Primary + Yellow', 'c4aa-org' ),
 		isDefault: false
 	} );
 });

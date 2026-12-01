@@ -96,6 +96,7 @@ function c4aa_gutenberg_scripts() {
 		filemtime( get_stylesheet_directory() . '/js/editor.js' ),
 		true
 	);
+	wp_set_script_translations( 'be-editor', 'c4aa-org', get_stylesheet_directory() . '/languages' );
 }
 add_action( 'enqueue_block_editor_assets', 'c4aa_gutenberg_scripts' );
 
