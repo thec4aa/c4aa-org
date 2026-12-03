@@ -486,6 +486,64 @@ add_filter( 'wp_robots', function ( $robots ) {
     return $robots;
 } );
 
+/**
+ * Render HubSpot forms into the page instead of an iframe, so they use the
+ * theme's fonts rather than downloading HubSpot's copies of the same ones.
+ *
+ * The HubSpot plugin prints `<div class="hs-form-frame">` plus the portal's v4
+ * embed script, which draws the form in a cross-origin iframe with its own
+ * fonts. HubSpot's "developer code" embed is the same form with a different
+ * class and loader: `developer/<portal>.js` fetches the form as HTML and puts it
+ * in the div, and falls back to the iframe embed if that fetch fails. The block
+ * saves a [hubspot] shortcode, so filtering the shortcode covers the block too.
+ *
+ * Each loader only looks for its own class, so the class and the script have to
+ * change together or the form doesn't show at all. The script is switched here,
+ * and only once the class rename has worked; if a plugin update changes the
+ * markup, forms quietly go back to the iframe. Re-check after leadin updates.
+ *
+ * Left alone in wp-admin: the block editor's preview injects the iframe embed
+ * itself and expects `.hs-form-frame`.
+ */
+function c4aa_hubspot_form_html_embed( $output, $tag, $attr ) {
+	if ( is_admin() || 'hubspot' !== $tag || ! is_array( $attr ) || ! is_string( $output )
+		|| ( $attr['type'] ?? '' ) !== 'form' || ( $attr['version'] ?? '' ) !== 'v4' ) {
+		return $output;
+	}
+
+	$output = str_replace( 'class="hs-form-frame"', 'class="hs-form-html"', $output, $renamed );
+	$script = wp_scripts()->query( 'leadin-forms-v4' );
+	if ( ! $renamed || ! $script ) {
+		return $output;
+	}
+
+	static $switched = false;
+	if ( $switched ) {
+		return $output;
+	}
+	$switched    = true;
+	$script->src = str_replace( '/forms/embed/', '/forms/embed/developer/', $script->src );
+
+	// The form's HTML brings @font-face rules for Work Sans and Zilla Slab pointing
+	// at HubSpot's CDN. They share the theme's family names and cover every
+	// character, so the browser would download them and use them for the whole
+	// page, not just the form. This deletes those families from any <style> added
+	// to the head after it runs (the theme's own rules are printed before it), as
+	// soon as the <style> lands and before the browser next renders, so nothing is
+	// fetched. Matched on family rather than HubSpot's URL so a CDN move can't let
+	// them through. The form's fonts are set from the theme in _04-content.scss.
+	// Keep the string "src" out of this script: leadin adds defer by replacing
+	// "src" in the whole printed tag, inline part included.
+	wp_add_inline_script(
+		'leadin-forms-v4',
+		'new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){var s=n.nodeName==="STYLE"&&n.sheet;if(!s)return;for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r instanceof CSSFontFaceRule&&/^["\']?(Work Sans|Zilla Slab)["\']?$/.test(r.style.getPropertyValue("font-family")))s.deleteRule(i);}});});}).observe(document.head,{childList:true});',
+		'before'
+	);
+
+	return $output;
+}
+add_filter( 'do_shortcode_tag', 'c4aa_hubspot_form_html_embed', 10, 3 );
+
 // No pingbacks or trackbacks anywhere. Core's "close comments on old posts"
 // setting already refuses them on old posts, but not on recent ones or on
 // pages, attachments and CPTs, and ping_status is still stored open on many

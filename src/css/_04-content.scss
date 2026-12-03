@@ -398,3 +398,21 @@ div#frm_field_2373-line2_container
     // address field
     margin: 0px;
 }
+
+
+/* 
+ *
+ * HUBSPOT FORMS
+ *
+ */
+
+// Forms render into the page through HubSpot's developer embed (see
+// c4aa_hubspot_form_html_embed() in functions.php), so these documented
+// --hsf-* variables reach them. Their HubSpot styling is mostly Zilla Slab, with
+// Work Sans for rich text and the progress bar; this keeps that split with the
+// theme's font stacks. Font changes made in HubSpot's form editor won't show here.
+.hs-form-html {
+    --hsf-global__font-family: var(--font-serif);
+    --hsf-richtext__font-family: var(--font-sans);
+    --hsf-progressbar-text__font-family: var(--font-sans);
+}
