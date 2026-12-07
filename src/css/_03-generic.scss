@@ -28,12 +28,9 @@
 
 /* Override main color */
 
-.site-header.featured-image .site-featured-image::before,
-.site-header.featured-image .site-featured-image::after,
 .entry .post-thumbnail::after,
 .main-navigation .sub-menu,
-.sticky-post,
-.entry .entry-title::before {
+.sticky-post {
     background-color: var(--color-brandRed);
 }
 
@@ -85,7 +82,6 @@ body.home .entry-header {
 .site-header.featured-image {
     margin-bottom: 0;
     text-shadow: initial;
-    padding-top: 0;
 }
 
 .site-header.featured-image .site-featured-image .entry-header .entry-title::before {
@@ -127,7 +123,6 @@ body.home .entry-header {
 /* Image Filter Setup */
 
 .site-header.featured-image .site-featured-image .entry-header {
-    position: relative;
     z-index: 9;
     font-size: calc(1.5vw + 20px);
     text-transform: uppercase;
@@ -168,19 +163,10 @@ header h1.entry-title {
     background: none;
 }
 
-/* remove margin under featured image (so we can put the first block right under) */
-.site-header.featured-image {
-    margin-bottom: 0;
-}
-
 /* Post Meta Data */
 .site-header.featured-image .site-featured-image .entry-header {
     margin-left: 0;
     margin-right: 0;
-}
-
-.site-header.featured-image {
-    padding-bottom: 0;
 }
 
 .site-header.featured-image .entry-title {
@@ -453,9 +439,6 @@ header h1.entry-title {
 .menu-toggle.active .bar:nth-child(2) {
     opacity: 0;
 }
-.menu-toggle .bar:nth-child(1) {
-    transform: rotate(1.5deg);
-}
 .menu-toggle.active .bar:nth-child(3) {
     transform: rotate(45deg) translate(-5px, -8px);
 }
@@ -472,10 +455,6 @@ header h1.entry-title {
     .social-navigation {
         display: none; /* Hide the social navigation menu by default on smaller screens */
     }
-
-    .menu-toggle.active + .main-navigation {
-        display: block; /* Show the main navigation menu when the icon is clicked */
-    }
 }
 .mobile-header {
     // margin: 0 -1rem; // Undo the padding on the parent element so we can add a background colour.
@@ -484,9 +463,6 @@ header h1.entry-title {
     align-items: center;
     @media screen and(max-width: 768px) {
         display: flex;
-    }
-    &.active {
-        background-color: #222;
     }
 }
 // ? End Hamburger icon

@@ -55,8 +55,6 @@ input[type="submit"], /* catch old styles */
         position: absolute;
         top: 0;
         left: 2px;
-        width: 100%;
-        height: 100%;
         background-color: transparent;
         rotate: 1deg;
         border-radius: 1rem;
@@ -179,8 +177,6 @@ input[type="submit"]:hover,
 input[type="button"]:focus,
 input[type="reset"]:focus,
 input[type="submit"]:focus,
-#{$content} .wp-element-button .wp-block-button__link:not(.has-background):hover,
-#{$content} .wp-element-button .wp-block-button__link:not(.has-background):focus,
 #{$content} .wp-block-button .wp-block-button__link:not(.has-background):hover,
 #{$content} .wp-block-button .wp-block-button__link:not(.has-background):focus,
 .frm_button_submit:hover,

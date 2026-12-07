@@ -55,7 +55,6 @@ blockquote cite {
     z-index: 10;
 }
 
-.featured-image .site-branding-container,
 .site-header {
     padding: 1rem;
 }
@@ -95,8 +94,7 @@ blockquote cite {
 .site-header.featured-image .custom-logo-link:active,
 .site-header.featured-image .custom-logo-link:focus,
 .c4aa-text-logo:hover,
-.c4aa-text-logo:active,
-.c4aa-text-logo:hover:focus {
+.c4aa-text-logo:active {
     box-shadow: none;
     opacity: 0.7;
 }
