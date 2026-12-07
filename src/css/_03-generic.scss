@@ -249,8 +249,11 @@ header h1.entry-title {
     text-decoration: none;
 }
 
-// If the top line menu item is a link, show an underline on hover
-#menu-2019menu .menu-item-has-children a:hover {
+// If the top line menu item is a link, show an underline on hover.
+// Keyboard focus gets the hover look throughout the menu: the links are
+// clipped to a slant, which also clips the browser's focus outline.
+#menu-2019menu .menu-item-has-children a:hover,
+#menu-2019menu .menu-item-has-children a:focus-visible {
     text-decoration: underline solid;
 }
 
@@ -261,7 +264,8 @@ header h1.entry-title {
     }
 }
 
-#menu-2019menu .sub-menu .menu-item a:hover {
+#menu-2019menu .sub-menu .menu-item a:hover,
+#menu-2019menu .sub-menu .menu-item a:focus-visible {
     text-decoration: underline solid;
 }
 
@@ -304,7 +308,8 @@ header h1.entry-title {
                 width: 100%;
             }
         }
-        a:hover {
+        a:hover,
+        a:focus-visible {
             background-color: var(--color-brandBlack);
         }
 
