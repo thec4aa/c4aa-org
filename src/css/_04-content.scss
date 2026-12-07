@@ -46,7 +46,7 @@
 
 // select the paragraph tags within any class that starts with people
 // this is for the people-post-type and the details like title, email, etc.
-.entry-content [class^="person-"] p {
+.entry-content :is(.person-title, .person-email) p {
     margin-top: 0;
 }
 
