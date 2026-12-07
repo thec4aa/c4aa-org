@@ -26,6 +26,13 @@ function c4aa_enqueue_assets() {
     // One bundle (esbuild, see package.json) of the js/ front-end files. Deferred
     // from the head: downloads early, runs after parsing, before DOMContentLoaded.
     wp_enqueue_script('c4aa-js', $build_uri . 'main.js', [], $script_version, ['strategy' => 'defer', 'in_footer' => false]);
+
+    // Tells HubSpot's chat not to build its widget as soon as its script arrives;
+    // js/chatWidget.js loads it on the visitor's first interaction instead (#426).
+    // Printed inline ahead of our bundle so it is set before HubSpot's loader,
+    // which sits in the footer, can run. A "before" inline script keeps the defer.
+    // Added to the object rather than replacing it, in case something else set it.
+    wp_add_inline_script('c4aa-js', '(window.hsConversationsSettings=window.hsConversationsSettings||{}).loadImmediately=false;', 'before');
 }
 
 add_action( 'wp_enqueue_scripts', 'c4aa_enqueue_assets' );
