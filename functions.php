@@ -139,15 +139,6 @@ remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
-// This filter allows emoji to be added to the post content
-// https://stackoverflow.com/questions/63100373/wordpress-unable-to-save-or-update-posts-with-emoji
-add_filter( 'wp_insert_post_data', function( $data, $postarr ) {
-	if ( ! empty( $data['post_content'] ) ) {
-		$data['post_content'] = wp_encode_emoji( $data['post_content'] );
-	}
-	return $data;
-	}, 99, 2 );
-
 // Add Social Link Icons for Bluesky and for the Search link
 // Directly modify the TwentyNineteen SVG Icons class to add them. The parent
 // picks an icon by looking for these strings anywhere in the menu item's URL,
@@ -306,8 +297,6 @@ add_filter( 'post_class', 'c4aa_add_post_class_from_acf_options' );
  */
 
 function c4aa_custom_dashboard_widgets() {
-	global $wp_meta_boxes;
-
 	wp_add_dashboard_widget('custom_help_widget', __( 'C4AA Theme Notes', 'c4aa-org' ), 'c4aa_custom_dashboard_help');
 }
 add_action('wp_dashboard_setup', 'c4aa_custom_dashboard_widgets');
