@@ -21,19 +21,24 @@ jobs:
       uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
+    # A syntax error in a theme file takes the whole site down, so stop here
+    # rather than ship one.
+    - name: Check PHP syntax
+      run: find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
     - name: Install npm dependencies
       run: npm ci
     - name: Run build task
       run: npm run prod --if-present
     - name: Grant May First shell access
-      uses: baisong/mayfirst-shell-action@v0.1.1
+      # pinned to a commit because this action gets the shell password
+      uses: baisong/mayfirst-shell-action@8c2243d76217a7654d91f103911e8182eab13e97 # v0.1.1
       with:
           comment: "staging deploy from GitHub Actions"
           user: ${{ secrets.SSH_USER }}
           password: ${{ secrets.SSH_PASS }}
     - name: Deploy to Server
       # pinned to a commit because this action gets the private key
-      uses: easingthemes/ssh-deploy@2cc5b27bf3029d0455dd5e09fe02633904031447 # v6.0.3
+      uses: easingthemes/ssh-deploy@2cc5b27bf3029d0455dd5e09fe02633904031447 # same code as v6.0.3
       with:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: "-rlgoDzvc -i --delete --delete-excluded"
@@ -41,3 +46,12 @@ jobs:
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
           TARGET: ${{ secrets.REMOTE_TARGET }}
           EXCLUDE: "/node_modules/, /src/, /bin/, /.git/, /.github/, /.vscode/, /.gitignore, /.nvmrc, /package.json, /package-lock.json, /README.md"
+    # Fails the run if the homepage errors, or comes back without the theme's
+    # body class or cut off before </html>, which is what a PHP fatal in the
+    # theme looks like. The query string keeps the page cache out of the answer.
+    - name: Check the site still renders
+      run: |
+        page="$RUNNER_TEMP/home.html"
+        curl -fsSL --max-time 60 --retry 3 --retry-delay 10 -o "$page" "https://backtobasics.c4aa.org/?deploy-check=$GITHUB_SHA"
+        grep -q 'wp-child-theme-c4aa-org' "$page"
+        grep -q '</html>' "$page"
