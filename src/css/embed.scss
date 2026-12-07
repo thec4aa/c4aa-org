@@ -1,0 +1,50 @@
+// Styles for the card WordPress shows when a C4AA post is embedded on another
+// site (/embed/ URLs). Compiled to build/embed.css and printed inline by
+// c4aa_add_custom_styles_to_embeds() in functions.php. The embed page loads none
+// of the theme's CSS, so the tokens come along for the colour and font variables.
+
+@use '00-tokens' as *;
+@use 'mixins';
+
+.wp-embed {
+    font-family: var(--font-sans) !important;
+    border: 1rem solid var(--color-brandBeige) !important;
+    background-color: var(--color-brandWhite) !important;
+    color: var(--color-brandBlack) !important;
+}
+
+.wp-embed .wp-embed-heading,
+.wp-embed .wp-embed-site-title {
+    font-family: var(--font-serif);
+}
+
+.wp-embed .wp-embed-heading a,
+.wp-embed a.wp-embed-more {
+    @include mixins.common-link-styles;
+}
+
+.wp-embed .wp-embed-heading a:hover,
+.wp-embed a.wp-embed-more:hover {
+    @include mixins.hover-link-styles;
+}
+
+.wp-embed .wp-embed-site-title {
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.wp-embed .wp-embed-site-title span {
+    color: var(--color-brandBlack);
+}
+
+.wp-embed a.wp-embed-more {
+    color: var(--color-brandRed);
+}
+
+.wp-embed .button {
+    color: var(--color-brandGrey);
+}
+
+.wp-embed .button:hover {
+    color: var(--color-brandBlue);
+}
