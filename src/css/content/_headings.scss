@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 /**
@@ -18,7 +20,7 @@ h1 {
 
 h1,
 h2,
-#{$content} .wp-block-cover h2,
+#{mixins.$content} .wp-block-cover h2,
 h3,
 h6,
 .site-header.featured-image .entry-meta {

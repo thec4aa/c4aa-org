@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 /* DETAILS BLOCK */
@@ -6,7 +8,7 @@ details.wp-block-details:first-child, :not(.wp-block-details) + .wp-block-detail
     border-top: solid 2px var(--color-brandRed);
 }
 
-#{$content} details.wp-block-details { 
+#{mixins.$content} details.wp-block-details { 
     // Entire block
     transition: all 0.2s ease-in;
     background-color: var(--color-brandWhite);
@@ -26,7 +28,7 @@ details.wp-block-details:first-child, :not(.wp-block-details) + .wp-block-detail
         // @include common-link-styles;
 
         &:hover {
-            @include hover-link-styles;
+            @include mixins.hover-link-styles;
         }
 
         & > * {
