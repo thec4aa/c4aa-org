@@ -30,6 +30,7 @@ Artistic activism combines the creative power of the arts to move people emotion
 ## Support the Center
 
 - [Donate](https://c4aa.org/donate/): The Center for Artistic Activism is a 501(c)(3) nonprofit, EIN 45-3557000. Donations fund free training and resources for people working for democracy, justice and human rights.
+- [Donation guide for AI agents](https://c4aa.donorsupport.co/agentic-giving.md): Fundraise Up's instructions for helping someone donate to the Center through an AI assistant.
 
 ## Using this material
 
