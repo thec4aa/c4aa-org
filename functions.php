@@ -502,6 +502,12 @@ add_filter( 'wp_robots', function ( $robots ) {
  * and only once the class rename has worked; if a plugin update changes the
  * markup, forms quietly go back to the iframe. Re-check after leadin updates.
  *
+ * Only the first form on a page goes in the page. With two in-page forms, one
+ * of them often ended up with reCAPTCHA not loaded and its submit failed; one
+ * in-page form plus iframe forms loaded cleanly every time. So any later form
+ * keeps the iframe (and HubSpot's fonts, but only inside that iframe), which
+ * means printing the iframe loader as well, under its own handle.
+ *
  * Left alone in wp-admin: the block editor's preview injects the iframe embed
  * itself and expects `.hs-form-frame`.
  */
@@ -511,17 +517,22 @@ function c4aa_hubspot_form_html_embed( $output, $tag, $attr ) {
 		return $output;
 	}
 
-	$output = str_replace( 'class="hs-form-frame"', 'class="hs-form-html"', $output, $renamed );
-	$script = wp_scripts()->query( 'leadin-forms-v4' );
-	if ( ! $renamed || ! $script ) {
+	static $frame_src = '';
+	if ( $frame_src ) {
+		wp_enqueue_script( 'c4aa-hubspot-forms-frame', $frame_src, array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		return $output;
 	}
 
-	static $switched = false;
-	if ( $switched ) {
+	$script = wp_scripts()->query( 'leadin-forms-v4' );
+	if ( ! $script ) {
 		return $output;
 	}
-	$switched    = true;
+	$output = str_replace( 'class="hs-form-frame"', 'class="hs-form-html"', $output, $renamed );
+	if ( ! $renamed ) {
+		return $output;
+	}
+
+	$frame_src   = $script->src;
 	$script->src = str_replace( '/forms/embed/', '/forms/embed/developer/', $script->src );
 
 	// The form's HTML brings @font-face rules for Work Sans and Zilla Slab pointing
