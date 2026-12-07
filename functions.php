@@ -68,6 +68,22 @@ function c4aa_jquery_in_footer() {
 add_action( 'wp_enqueue_scripts', 'c4aa_jquery_in_footer', 100 );
 
 /**
+ * TaxoPress enqueues a small script on every page, and with it jQuery. All the
+ * script does is run the "See more" button on TaxoPress's table-style term
+ * lists, which the site doesn't use (related posts are in the box format). It
+ * was the last thing pulling jQuery onto pages with no form or table of
+ * contents (#417). Its stylesheet stays.
+ *
+ * If a table list is ever added, TaxoPress enqueues the script again itself
+ * while it renders the table, after this has run, so the button still works.
+ * Priority 1000 because TaxoPress enqueues at 10 and at 999.
+ */
+function c4aa_dequeue_taxopress_script() {
+	wp_dequeue_script( 'taxopress-frontend-js' );
+}
+add_action( 'wp_enqueue_scripts', 'c4aa_dequeue_taxopress_script', 1000 );
+
+/**
  * Preload the two font files every page needs above the fold, so the browser
  * fetches them alongside the CSS instead of after parsing it. Work Sans is a
  * variable font split by script; the Latin piece covers every weight and the
