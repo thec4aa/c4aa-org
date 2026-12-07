@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T19:25:15+00:00\n"
+"POT-Creation-Date: 2026-12-07T22:10:13+00:00\n"
 "Project-Id-Version: C4AA 2019 Child Theme\n"
 "Report-Msgid-Bugs-To: https://github.com/thec4aa/c4aa-org/issues\n"
 "X-Domain: c4aa-org\n"
@@ -48,49 +48,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: functions.php:316
-msgid "C4AA Theme Notes"
-msgstr ""
-
-#: functions.php:323
-msgid "Welcome to the new Center for Artistic Activism theme!"
-msgstr ""
-
-#: functions.php:324
-msgid "The new theme uses Gutenberg Blocks."
-msgstr ""
-
-#: functions.php:324
-msgid "Get an introduction and experiment with it here."
-msgstr ""
-
-#: functions.php:325
-msgid "Good ideas:"
-msgstr ""
-
-#: functions.php:327
-msgid "upload images at 1400px wide where possible"
-msgstr ""
-
-#: functions.php:328
-msgid "use colors from the color picker"
-msgstr ""
-
-#: functions.php:329
-msgid "If you have questions, ask Steve Lambert."
-msgstr ""
-
-#: functions.php:332
-msgid "Advanced Settings:"
-msgstr ""
-
-#. translators: %s: the CSS class name no-hyphens, wrapped in a <code> tag
-#: functions.php:336
-#, php-format
-msgid "%s will turn off auto-hyphenating on everything in the block."
-msgstr ""
-
-#: functions.php:422
+#: functions.php:388
 msgid "C4AA"
 msgstr ""
 
