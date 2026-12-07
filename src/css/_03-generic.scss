@@ -358,7 +358,11 @@ header h1.entry-title {
             position: relative;
         }
     }
-    .menu-item-has-children:hover {
+    // :focus-within so the submenu also opens for keyboard users. Our
+    // `.sub-menu { display: none }` above carries the menu's ID, which outranks
+    // the parent theme's own :focus-within rule, so it has to be repeated here.
+    .menu-item-has-children:hover,
+    .menu-item-has-children:focus-within {
         a {
             background-color: var(--color-brandBlack);
             color: var(--color-brandWhite);
