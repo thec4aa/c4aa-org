@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 /**
@@ -7,12 +9,12 @@
 */
 
 
-#{$content} .wp-block-audio figcaption,
-#{$content} .wp-block-video figcaption,
-#{$content} .wp-block-gallery .blocks-gallery-image figcaption,
-#{$content} .wp-block-gallery .blocks-gallery-item figcaption,
-#{$content} .wp-block-image figcaption,
-#{$content} figcaption {
+#{mixins.$content} .wp-block-audio figcaption,
+#{mixins.$content} .wp-block-video figcaption,
+#{mixins.$content} .wp-block-gallery .blocks-gallery-image figcaption,
+#{mixins.$content} .wp-block-gallery .blocks-gallery-item figcaption,
+#{mixins.$content} .wp-block-image figcaption,
+#{mixins.$content} figcaption {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 0.8rem;

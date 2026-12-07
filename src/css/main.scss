@@ -1,12 +1,12 @@
-@import 'twentynineteen';
-@import 'mixins';
-@import '00-tokens';
-@import '01-settings';
-@import '02-elements';
-@import '03-generic';
-@import '04-content';
-@import '05-utilities';
+@use 'twentynineteen';
+@use 'mixins';
+@use '00-tokens' as *;
+@use '01-settings' as *;
+@use '02-elements' as *;
+@use '03-generic' as *;
+@use '04-content' as *;
+@use '05-utilities' as *;
 
-@import 'c4aa-clipPaths';
-@import 'c4aa-imageFilter';
-@import 'c4aa-titleEffect';
+@use 'c4aa-clipPaths';
+@use 'c4aa-imageFilter';
+@use 'c4aa-titleEffect';

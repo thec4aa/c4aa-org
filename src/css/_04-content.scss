@@ -1,3 +1,4 @@
+@use "sass:meta";
 /* Page Titles */
 
 .search .page-header .page-title,
@@ -58,7 +59,7 @@ article.type-people .entry-content .wp-block-advanced-columns-column__inner figu
         }
 }
 
-@import 'content/columns';
+@include meta.load-css('content/columns');
 
 
 /**
@@ -125,7 +126,7 @@ article.type-people .entry-content .wp-block-advanced-columns-column__inner figu
 
 }
 
-@import 'content/palette';
+@include meta.load-css('content/palette');
 
 /* Donate Page */
 
