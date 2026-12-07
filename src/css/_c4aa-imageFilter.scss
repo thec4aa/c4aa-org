@@ -3,8 +3,8 @@
 * Image Filters
 */
 
-@import 'inc/a-filter-child-img';
-@import 'inc/a-filter-child-img-themes';
+@use 'inc/a-filter-child-img';
+@use 'inc/a-filter-child-img-themes';
 
 /*******************/
 /* Duotone Filters */
@@ -17,23 +17,23 @@
    (bin/migrate-duotone-styles.php). */
 
 .a-filter-child-img {
-	@include a-filter-child-img;
+	@include a-filter-child-img.a-filter-child-img;
 }
 
 .archive .a-filter-child-img {
-	@include a-filter-child-img-hover;
+	@include a-filter-child-img.a-filter-child-img-hover;
 }
 
 .a-filter-child-img img {
-	@include a-filter-child-img-img;
+	@include a-filter-child-img.a-filter-child-img-img;
 }
 
 .archive .a-filter-child-img img {
-	@include a-filter-child-img-img-hover;
+	@include a-filter-child-img.a-filter-child-img-img-hover;
 }
 
 .a-filter-child-img::before {
-	@include a-filter-child-img_before;
+	@include a-filter-child-img.a-filter-child-img_before;
 }
 
 // No padding around header images

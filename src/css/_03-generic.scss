@@ -1,3 +1,4 @@
+@use "sass:meta";
 /* Large chunk copied from theme. */
 .author-description .author-link,
 .entry-meta,
@@ -34,7 +35,7 @@
     background-color: var(--color-brandRed);
 }
 
-@import 'content/link-colours';
+@include meta.load-css('content/link-colours');
 
 .featured-image .site-branding-container {
     padding: 2rem 1rem;
@@ -516,4 +517,4 @@ header h1.entry-title {
     background: var(--color-brandBlack);
 }
 
-@import 'content/query-cycle';
+@include meta.load-css('content/query-cycle');

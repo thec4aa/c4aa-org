@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 p strong,
@@ -9,7 +11,7 @@ table strong {
 
 // override t19 for .wp-block-* elements
 // more may need to be added to this in the future
-#{$content} {
+#{mixins.$content} {
     .wp-block-archives li > a,
     .wp-block-categories li > a,
     .wp-block-latest-posts li > a,

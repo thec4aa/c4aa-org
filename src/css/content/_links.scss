@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 /*
@@ -6,7 +8,7 @@
 *
 */
 
-#{$content} {
+#{mixins.$content} {
     // Apply common link styles
     a:link,
     a,
@@ -22,7 +24,7 @@
     h5 a,
     h6 a:link,
     h6 a {
-        @include common-link-styles;
+        @include mixins.common-link-styles;
         font-weight: inherit;
     }
 
@@ -34,7 +36,7 @@
     h4 a:hover,
     h5 a:hover,
     h6 a:hover {
-        @include hover-link-styles;
+        @include mixins.hover-link-styles;
     }
 
     // Blockquote link styles
@@ -49,7 +51,7 @@
 // picked; any other background resets it to red. Custom properties inherit, so
 // the nearest background wins when blocks are nested. Links with a link colour
 // picked in the editor (.has-link-color) are left alone.
-#{$content} {
+#{mixins.$content} {
     .has-background {
         --c4aa-link-on-bg: var(--color-brandRed);
     }

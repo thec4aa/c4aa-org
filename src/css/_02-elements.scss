@@ -1,4 +1,5 @@
-@import 'mixins';
+@use "sass:meta";
+@use 'mixins';
 
 /* Root font size: sets rem to 18px on the front end. The editor gets the same
    from c4aa_editor_root_font_size() in functions.php. */
@@ -30,7 +31,7 @@ blockquote cite {
 
 }
 
-@import 'content/text';
+@include meta.load-css('content/text');
 
 .site-branding,
 .page-title {
@@ -216,28 +217,28 @@ blockquote cite {
     opacity: 1;
 }
 
-@import 'content/captions';
+@include meta.load-css('content/captions');
 
-@import 'content/headings';
+@include meta.load-css('content/headings');
 
-@import 'content/lists';
+@include meta.load-css('content/lists');
 
 
 
-@import 'content/links';
+@include meta.load-css('content/links');
 
 #colophon .site-info a {
     text-decoration: none;
 }
 
 #colophon .site-info a:hover {
-    @include common-link-styles;
+    @include mixins.common-link-styles;
 }
 
-@import 'content/buttons';
+@include meta.load-css('content/buttons');
 
 
-@import 'content/quotes';
+@include meta.load-css('content/quotes');
 
 /**
 * 
@@ -507,9 +508,9 @@ nav.post-navigation {
     display: none;
 }
 
-@import 'content/separators';
+@include meta.load-css('content/separators');
 
 
-@import 'content/images';
+@include meta.load-css('content/images');
 
-@import 'content/details';
+@include meta.load-css('content/details');

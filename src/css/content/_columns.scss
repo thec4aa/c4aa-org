@@ -1,3 +1,5 @@
+@use "../mixins";
+
 // `$content` is the selector that wraps post content: `.entry .entry-content` on the
 // front end, `.is-root-container` in the block editor (set in editor.scss).
 
@@ -6,10 +8,10 @@
 /* images in advanced columns */
 /* fixes images extending beyond the width of a column */
 @media only screen and (min-width: 768px) {
-    #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > img,
-    #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > a > img,
-    #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > img + figcaption,
-    #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > a + figcaption {
+    #{mixins.$content} .wp-block-image:not(.alignwide):not(.alignfull) > img,
+    #{mixins.$content} .wp-block-image:not(.alignwide):not(.alignfull) > a > img,
+    #{mixins.$content} .wp-block-image:not(.alignwide):not(.alignfull) > img + figcaption,
+    #{mixins.$content} .wp-block-image:not(.alignwide):not(.alignfull) > a + figcaption {
         max-width: 100%;
     }
 }
