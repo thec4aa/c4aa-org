@@ -13,7 +13,7 @@ $wrapper = ! empty( $is_preview )
     <?php if ( ! empty( $person_email ) ) { ?>
             <p>
                 <!-- add a mailto link that uses the antispambot and can be clicked on by the user. -->
-                <a href="mailto:<?php echo antispambot( $person_email ); ?>"><?php echo antispambot( $person_email ); ?></a>
+                <a href="<?php echo esc_attr( 'mailto:' . antispambot( $person_email ) ); ?>"><?php echo esc_html( antispambot( $person_email ) ); ?></a>
             </p>
         <?php } ?>
 </aside>

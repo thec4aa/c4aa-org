@@ -11,7 +11,7 @@ $wrapper = ! empty( $is_preview )
     <?php $person_title = get_field( 'person-title', get_the_ID() ); ?>
     <?php if ( ! empty( $person_title ) ) { ?>
             <p>
-                <?php echo $person_title; ?>
+                <?php echo esc_html( $person_title ); ?>
             </p>
         <?php } ?>
 </aside>
