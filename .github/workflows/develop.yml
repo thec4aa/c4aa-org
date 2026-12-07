@@ -51,6 +51,9 @@ jobs:
     # theme looks like. The query string keeps the page cache out of the answer.
     - name: Check the site still renders
       run: |
+        # PHP rechecks changed files every couple of seconds; without the wait
+        # this can fetch a page built by the code from before the sync.
+        sleep 5
         page="$RUNNER_TEMP/home.html"
         curl -fsSL --max-time 60 --retry 3 --retry-delay 10 -o "$page" "https://backtobasics.c4aa.org/?deploy-check=$GITHUB_SHA"
         grep -q 'wp-child-theme-c4aa-org' "$page"

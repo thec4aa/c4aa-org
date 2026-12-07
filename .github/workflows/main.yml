@@ -107,3 +107,6 @@ jobs:
         curl -fsSL --max-time 60 --retry 3 --retry-delay 10 -o "$page" "https://c4aa.org/?deploy-check=$GITHUB_SHA"
         grep -q 'wp-child-theme-c4aa-org' "$page"
         grep -q '</html>' "$page"
+        # Whisper pages are unlisted, and functions.php keeps logged-out visitors
+        # from listing them. An empty list here means that still holds.
+        test "$(curl -fsS --max-time 60 --retry 3 --retry-delay 10 "https://c4aa.org/wp-json/wp/v2/whisper?deploy-check=$GITHUB_SHA")" = "[]"
