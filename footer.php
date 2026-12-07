@@ -51,7 +51,7 @@
 							array(
 								'theme_location' => 'footer',
 								'menu_class'     => 'footer-menu',
-								'depth'          => 1,
+								'depth'          => 2, // one level of sub-items, shown as a dropdown (_02-elements.scss)
 							)
 						);
 						?>

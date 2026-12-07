@@ -54,3 +54,18 @@ document.addEventListener('DOMContentLoaded', function() {
 function checkWidth() {
   return window.innerWidth < 769;
 }
+
+// A footer item that only opens a dropdown ("More") links to "#". Without
+// this, clicking or tapping it jumps to the top of the page.
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.footer-menu .menu-item-has-children > a[href="#"]')) {
+    e.preventDefault();
+  }
+});
+
+// Escape closes the footer dropdown: it is held open by focus, so drop focus.
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.activeElement.closest('.footer-menu .menu-item-has-children')) {
+    document.activeElement.blur();
+  }
+});

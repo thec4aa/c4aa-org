@@ -453,6 +453,56 @@ fieldset {
     }
 }
 
+// Footer menu dropdown: a footer item with sub-items ("More") opens them in a
+// small list above it, on hover and on keyboard focus. Upward because the
+// footer is at the bottom of the page.
+.footer-navigation .footer-menu .menu-item-has-children {
+    position: relative;
+    display: inline-block;
+}
+
+.footer-navigation .footer-menu .sub-menu {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    text-align: left;
+    white-space: nowrap;
+    background-color: var(--color-brandWhite);
+    border: 1px solid var(--color-brandRed);
+
+    // The footer is centred on small screens, so centre the list on its parent.
+    @media screen and (max-width: 768px) {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.footer-navigation .footer-menu .menu-item-has-children:hover > .sub-menu,
+.footer-navigation .footer-menu .menu-item-has-children:focus-within > .sub-menu {
+    display: block;
+}
+
+.footer-navigation .footer-menu .sub-menu li {
+    display: block;
+    margin: 0;
+}
+
+.footer-navigation .footer-menu .sub-menu a {
+    display: block;
+    padding: 0.35rem 1rem;
+}
+
+.footer-navigation .footer-menu .sub-menu a:hover,
+.footer-navigation .footer-menu .sub-menu a:focus-visible {
+    background-color: var(--color-brandBeige);
+}
+
 nav.post-navigation {
     display: none;
 }
