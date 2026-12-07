@@ -401,6 +401,10 @@ add_filter( 'block_categories_all', 'c4aa_register_block_category', 10, 2 );
 // lives in src/css/embed.scss; inline because the embed page is an iframe that
 // loads nothing else from the theme.
 function c4aa_add_custom_styles_to_embeds() {
+	// The theme.json fonts, as on the front end; the browser only fetches the
+	// faces the card actually uses.
+	wp_print_font_faces();
+
 	$file = get_stylesheet_directory() . '/build/embed.css';
 	if ( is_readable( $file ) ) {
 		echo '<style>' . file_get_contents( $file ) . '</style>';
