@@ -55,7 +55,7 @@
 }
 
 // Basic style adjustments for mobile
-@media only screen and(max-width: 768px) {
+@media only screen and (max-width: 768px) {
 
     #{$content} .wp-block-pullquote blockquote p {
         font-size: var(--wp--preset--font-size--large);
@@ -97,7 +97,7 @@
     }
 
     &.alignfull {
-        @media only screen and(min-width: 768px) {
+        @media only screen and (min-width: 768px) {
             padding-left: calc(10% + 58px + (2 * 1rem));
             padding-right: calc(10% + 58px + (2 * 1rem));
         }
@@ -106,7 +106,7 @@
     &.has-small-font-size blockquote p {
         font-size: calc(1.2 * var(--wp--preset--font-size--small));
 
-        @media only screen and(max-width: 768px) {
+        @media only screen and (max-width: 768px) {
             font-size: calc(1.1 * var(--wp--preset--font-size--normal));
 
         }
@@ -115,7 +115,7 @@
     &.has-normal-font-size blockquote p {
         font-size: var(--wp--preset--font-size--normal);
 
-        @media only screen and(max-width: 768px) {
+        @media only screen and (max-width: 768px) {
             font-size: var(--wp--preset--font-size--large);
 
         }
@@ -124,7 +124,7 @@
     &.has-large-font-size blockquote p {
         font-size: var(--wp--preset--font-size--large);
 
-        @media only screen and(max-width: 768px) {
+        @media only screen and (max-width: 768px) {
             font-size: var(--wp--preset--font-size--x-large);
 
         }
@@ -133,7 +133,7 @@
     &.has-x-large-font-size blockquote p {
         font-size: var(--wp--preset--font-size--x-large);
 
-        @media only screen and(max-width: 768px) {
+        @media only screen and (max-width: 768px) {
             font-size: var(--wp--preset--font-size--x-large);
 
         }
@@ -145,7 +145,7 @@
 #{$content} .wp-block-pullquote.alignright,
 #{$content} .wp-block-pullquote.alignleft {
 
-    @media only screen and(max-width: 768px) {
+    @media only screen and (max-width: 768px) {
         float: none;
         max-width: 100%;
         margin: 0;

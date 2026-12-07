@@ -5,7 +5,7 @@
 
 /* images in advanced columns */
 /* fixes images extending beyond the width of a column */
-@media only screen and(min-width: 768px) {
+@media only screen and (min-width: 768px) {
     #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > img,
     #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > a > img,
     #{$content} .wp-block-image:not(.alignwide):not(.alignfull) > img + figcaption,
