@@ -36,7 +36,7 @@
     },
     "example": {
         "attributes": {
-            "person-title": "Chief Head of the Department of Redundancy Department, Company Co."
+            "person-email": "name@example.org"
         }
     }
     
