@@ -218,16 +218,6 @@ blockquote cite {
     opacity: 1;
 }
 
-/* Hide the menu item initially */
-.social-navigation ul.social-links-menu li.menu-search-icon {
-    visibility: hidden;
-}
-
-/* Show the menu item after the SVG is loaded */
-.social-navigation ul.social-links-menu li.menu-search-icon.svg-loaded {
-    visibility: visible;
-}
-
 @import 'content/captions';
 
 @import 'content/headings';

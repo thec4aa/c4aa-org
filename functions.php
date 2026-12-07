@@ -4,10 +4,10 @@ if( !defined('POWERPRESS_NO_REMOVE_WP_HEAD') ) {
 }
 
 /* remove  parent script that inserts ellipsis icon on mobile */
-function dequeue_priority_menu() {
+function c4aa_dequeue_priority_menu() {
 	wp_dequeue_script( 'twentynineteen-priority-menu' );
 }
-add_action( 'wp_enqueue_scripts', 'dequeue_priority_menu', 100 );
+add_action( 'wp_enqueue_scripts', 'c4aa_dequeue_priority_menu', 100 );
 
 function c4aa_enqueue_assets() {
     $build_dir = get_stylesheet_directory() . '/build/';
@@ -100,8 +100,8 @@ function c4aa_gutenberg_scripts() {
 }
 add_action( 'enqueue_block_editor_assets', 'c4aa_gutenberg_scripts' );
 
-add_action( 'admin_init', 'wpdocs_add_editor_styles' );
-function wpdocs_add_editor_styles() {
+add_action( 'admin_init', 'c4aa_add_editor_styles' );
+function c4aa_add_editor_styles() {
   add_theme_support( 'editor-styles' );
   add_editor_style( '/build/editor.css' );
 
@@ -141,9 +141,14 @@ add_filter( 'wp_insert_post_data', function( $data, $postarr ) {
 	return $data;
 	}, 99, 2 );
 
-// Add Social Link Icons for Bluesky
-// Directly modify the TwentyNineteen SVG Icons class to add Bluesky support
-function c4aa_add_bluesky_icon() {
+// Add Social Link Icons for Bluesky and for the Search link
+// Directly modify the TwentyNineteen SVG Icons class to add them. The parent
+// picks an icon by looking for these strings anywhere in the menu item's URL,
+// trying the icons in the order they sit in $social_icons, so the search one is
+// added last. Its string can't hold a slash (the parent builds a regex from it
+// without escaping slashes), which means a link with "research" in it and no
+// icon of its own would get the magnifier too.
+function c4aa_add_social_icons() {
     // Add Bluesky to the social icons map
     TwentyNineteen_SVG_Icons::$social_icons_map['bluesky'] = array('bsky.app');
 
@@ -152,8 +157,15 @@ function c4aa_add_bluesky_icon() {
 <svg viewBox="0 0 600 530" version="1.1" xmlns="http://www.w3.org/2000/svg">
     <path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z" />
 </svg>';
+
+    // The Search item in the social menu links to /search
+    TwentyNineteen_SVG_Icons::$social_icons_map['search'] = array('search');
+    TwentyNineteen_SVG_Icons::$social_icons['search'] = '
+<svg viewBox="0 0 50 50" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 21 3 C 11.601563 3 4 10.601563 4 20 C 4 29.398438 11.601563 37 21 37 C 24.355469 37 27.460938 36.015625 30.09375 34.34375 L 42.375 46.625 L 46.625 42.375 L 34.5 30.28125 C 36.679688 27.421875 38 23.878906 38 20 C 38 10.601563 30.398438 3 21 3 Z M 21 7 C 28.199219 7 34 12.800781 34 20 C 34 27.199219 28.199219 33 21 33 C 13.800781 33 8 27.199219 8 20 C 8 12.800781 13.800781 7 21 7 Z" />
+</svg>';
 }
-add_action( 'after_setup_theme', 'c4aa_add_bluesky_icon' );
+add_action( 'after_setup_theme', 'c4aa_add_social_icons' );
 /**
  * ACF Body Class Options
  *
@@ -214,7 +226,7 @@ add_filter( 'language_attributes', 'c4aa_content_language_attribute' );
 // so if you search for something and don't find it, you can search again!
 
 /**
- * Setup a custom hook before the second post on the search page.
+ * Setup a custom hook before the first post on the search page.
  * Hooked up from template_redirect so the_post only carries it on search
  * requests instead of every loop on the site.
  */
@@ -228,15 +240,15 @@ add_action( 'template_redirect', function()
     {
         if( $q->is_main_query() && ! $q->is_feed() && 0 === $q->current_post )
         {
-            do_action( 'wpse_before_second_post_in_search' );
+            do_action( 'c4aa_before_first_post_in_search' );
         }
     }, 10, 2 );
 } );
 
 /**
- * Inject a Div after the first post on the search page
+ * Print the search form above the first result on the search page
  */
-add_action( 'wpse_before_second_post_in_search', function()
+add_action( 'c4aa_before_first_post_in_search', function()
 {
 	// get_search_form() only knows about 'echo' and 'aria_label', so the custom
 	// label and placeholder never showed up. Write the form out directly instead.
@@ -336,13 +348,13 @@ add_action( 'after_setup_theme', 'c4aa_setup_theme_supported_features', 11 );
  * @param bool $can_show Whether the post thumbnail can be displayed.
  * @return bool Modified value for post thumbnail display.
  */
-function my_child_theme_disable_people_post_thumbnail( $can_show ) {
+function c4aa_disable_people_post_thumbnail( $can_show ) {
     if ( is_singular( 'people' ) ) {	
         return false;
     }
     return $can_show;
 }
-add_filter( 'twentynineteen_can_show_post_thumbnail', 'my_child_theme_disable_people_post_thumbnail', 20 );
+add_filter( 'twentynineteen_can_show_post_thumbnail', 'c4aa_disable_people_post_thumbnail', 20 );
 
 
 /**
@@ -380,9 +392,9 @@ function twentynineteen_post_thumbnail() {
 
 /* Register themes's custom blocks */
 
-add_action( 'init', 'register_c4aa_org_blocks' );
+add_action( 'init', 'c4aa_register_blocks' );
 
-function register_c4aa_org_blocks() {
+function c4aa_register_blocks() {
     register_block_type( dirname(__FILE__) . '/blocks/person-title');
     register_block_type( dirname(__FILE__) . '/blocks/person-email' );
 	register_block_type( dirname(__FILE__) . '/blocks/promo-image' );
@@ -484,6 +496,43 @@ add_filter( 'wp_robots', function ( $robots ) {
         $robots['nofollow'] = true;
     }
     return $robots;
+} );
+
+// Whisper pages are unlisted: no search, no sitemap, noindex, and only people
+// with the link are meant to find them. WordPress would still list them to
+// anyone who asks for the post type by name, on the front end
+// (?post_type=whisper, its feed, a search limited to it) and through the REST
+// API (the whisper collection and /wp/v2/search). Visitors who can't edit
+// posts get an empty list from all of those. A single whisper still answers
+// by URL or ID, which is the point of an unlisted page.
+function c4aa_can_list_whispers() {
+	return current_user_can( 'edit_posts' );
+}
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || $query->is_singular() || c4aa_can_list_whispers() ) {
+		return;
+	}
+	if ( in_array( 'whisper', (array) $query->get( 'post_type' ), true ) ) {
+		$query->set( 'post__in', array( 0 ) );
+	}
+} );
+add_filter( 'rest_whisper_query', function ( $args ) {
+	if ( ! c4aa_can_list_whispers() ) {
+		$args['post__in'] = array( 0 );
+	}
+	return $args;
+} );
+add_filter( 'rest_post_search_query', function ( $args ) {
+	if ( c4aa_can_list_whispers() ) {
+		return $args;
+	}
+	$types = array_diff( (array) $args['post_type'], array( 'whisper' ) );
+	if ( $types ) {
+		$args['post_type'] = $types;
+	} else {
+		$args['post__in'] = array( 0 );
+	}
+	return $args;
 } );
 
 /**
