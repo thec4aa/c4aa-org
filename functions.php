@@ -616,6 +616,24 @@ function c4aa_hubspot_form_html_embed( $output, $tag, $attr ) {
 }
 add_filter( 'do_shortcode_tag', 'c4aa_hubspot_form_html_embed', 10, 3 );
 
+/**
+ * Serve the theme's llms.txt at /llms.txt. It's a Markdown summary of the site
+ * with links to its main pages, for AI tools that look for one (llmstxt.org).
+ * Kept in the theme so it's versioned and deploys with everything else; edit
+ * llms.txt in the theme root to change it. Without this the URL is a 404 page.
+ */
+function c4aa_serve_llms_txt() {
+	$request = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	$file    = get_stylesheet_directory() . '/llms.txt';
+	if ( wp_parse_url( home_url( '/llms.txt' ), PHP_URL_PATH ) !== $request || ! is_readable( $file ) ) {
+		return;
+	}
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	readfile( $file );
+	exit;
+}
+add_action( 'init', 'c4aa_serve_llms_txt' );
+
 // No pingbacks or trackbacks anywhere. Core's "close comments on old posts"
 // setting already refuses them on old posts, but not on recent ones or on
 // pages, attachments and CPTs, and ping_status is still stored open on many
