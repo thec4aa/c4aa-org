@@ -2,26 +2,30 @@
 # This file is distributed under the same license as the C4AA 2019 Child Theme theme.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-07T19:25:15+00:00\n"
 "Project-Id-Version: C4AA 2019 Child Theme\n"
 "Report-Msgid-Bugs-To: https://github.com/thec4aa/c4aa-org/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T14:41:35+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: c4aa-org\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:2
 msgid "C4AA 2019 Child Theme"
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:3
 msgid "Humans"
+msgstr ""
+
+#: footer.php:25
+msgid "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license"
 msgstr ""
 
 #: footer.php:32
@@ -32,61 +36,61 @@ msgstr ""
 msgid "EIN:"
 msgstr ""
 
-#: functions.php:223
+#: functions.php:272
 msgid "Didn't find what you're looking for?"
 msgstr ""
 
-#: functions.php:224
+#: functions.php:273
 msgid "Search again…"
 msgstr ""
 
-#: functions.php:225
+#: functions.php:274
 msgid "Search"
 msgstr ""
 
-#: functions.php:269
+#: functions.php:316
 msgid "C4AA Theme Notes"
 msgstr ""
 
-#: functions.php:276
+#: functions.php:323
 msgid "Welcome to the new Center for Artistic Activism theme!"
 msgstr ""
 
-#: functions.php:277
+#: functions.php:324
 msgid "The new theme uses Gutenberg Blocks."
 msgstr ""
 
-#: functions.php:277
+#: functions.php:324
 msgid "Get an introduction and experiment with it here."
 msgstr ""
 
-#: functions.php:278
+#: functions.php:325
 msgid "Good ideas:"
 msgstr ""
 
-#: functions.php:280
+#: functions.php:327
 msgid "upload images at 1400px wide where possible"
 msgstr ""
 
-#: functions.php:281
+#: functions.php:328
 msgid "use colors from the color picker"
 msgstr ""
 
-#: functions.php:282
+#: functions.php:329
 msgid "If you have questions, ask Steve Lambert."
 msgstr ""
 
-#: functions.php:285
+#: functions.php:332
 msgid "Advanced Settings:"
 msgstr ""
 
 #. translators: %s: the CSS class name no-hyphens, wrapped in a <code> tag
-#: functions.php:289
+#: functions.php:336
 #, php-format
 msgid "%s will turn off auto-hyphenating on everything in the block."
 msgstr ""
 
-#: functions.php:375
+#: functions.php:422
 msgid "C4AA"
 msgstr ""
 
