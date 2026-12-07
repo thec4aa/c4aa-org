@@ -34,7 +34,7 @@ To summarize briefly:
 
 ## Branches and deployment
 * `develop` is the integration branch. Every push to it is built and synced to the staging site by GitHub Actions (`.github/workflows/develop.yml`).
-* `master` is production. Changes get there through a pull request from `develop`, and every push to it is built and copied to the live site (`.github/workflows/main.yml`).
+* `master` is production. Changes get there through a pull request from `develop`, and every push to it is built and synced to the live site (`.github/workflows/main.yml`). Both deploys mirror the repo: a file deleted here is deleted on the server.
 * Both workflows install dependencies, run `npm run prod`, then connect to the May First shell host and transfer the theme. Hosts, users, paths and keys live in the repository's Actions secrets and environments (`Staging` and `Production`), not in the repo.
 * `build/` is ignored by git on purpose. The workflows compile it on every deploy, so there is nothing to commit after a CSS or JS change beyond the source.
 

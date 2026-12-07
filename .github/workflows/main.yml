@@ -28,6 +28,11 @@ jobs:
       with:
         node-version-file: .nvmrc
 
+    # A syntax error in a theme file takes the whole site down, so stop here
+    # rather than ship one.
+    - name: Check PHP syntax
+      run: find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
+
     - name: Install npm dependencies
       run: npm ci
 
@@ -42,49 +47,39 @@ jobs:
         echo "Checking build directory contents..."
         ls -la ./build
 
-    # The scp action copies whatever its src glob matches, and it writes the
-    # private key to __TEMP_INPUT_KEY_FILE in the workspace root before it
-    # runs scp, so sending ./** shipped the key to the server on every deploy.
-    # Staging the theme in deploy/ keeps the key out of what gets sent.
-    # Keep the excludes in step with EXCLUDE in develop.yml and
-    # production-dry-run.yml (dependencies, the Sass already compiled into
-    # build/, developer files nothing loads at runtime); /deploy/ and the key
-    # file are extra here, the latter only as a safety net.
-    - name: Stage the theme files for the copy
-      run: |
-        rsync -a \
-          --exclude=/deploy/ --exclude=/node_modules/ --exclude=/src/ --exclude=/bin/ \
-          --exclude=/.git/ --exclude=/.github/ --exclude=/.vscode/ --exclude=/.gitignore \
-          --exclude=/.nvmrc --exclude=/package.json --exclude=/package-lock.json \
-          --exclude=/README.md --exclude=/__TEMP_INPUT_KEY_FILE \
-          ./ deploy/
-        ls -la deploy
-
+    # pinned to a commit because this action gets the shell password
     - name: Connect to May First Shell Account
-      uses: baisong/mayfirst-shell-action@v0.1.1
+      uses: baisong/mayfirst-shell-action@8c2243d76217a7654d91f103911e8182eab13e97 # v0.1.1
       with:
         comment: ${{ inputs.deploy_comment || 'production deploy from GitHub Actions' }}
         user: ${{ secrets.SSH_USER }}
         password: ${{ secrets.SSH_PASS }}
 
+    # Mirrors the workspace into the theme directory: files deleted from the
+    # repo are deleted on the server too, and only files whose content changed
+    # are rewritten, so unchanged assets keep their mtime and their ?ver=.
+    # Same action, ARGS and EXCLUDE as staging (develop.yml); keep them in step.
+    # production-dry-run.yml runs this with --dry-run to preview a deploy.
     - name: Deploy to Server
-      uses: nogsantos/ssh-scp-deploy@v1.3.0
+      # pinned to a commit because this action gets the private key
+      uses: easingthemes/ssh-deploy@2cc5b27bf3029d0455dd5e09fe02633904031447 # same code as v6.0.3
       with:
-        src: ./deploy/*  # the staged theme, not the workspace (see above)
-        host: ${{ secrets.SSH_HOST }}
-        remote: ${{ secrets.REMOTE_TARGET }}
-        user: ${{ secrets.SSH_USER }}
-        key: ${{ secrets.SSH_PRIVATE_KEY }}
-        port: ${{ secrets.SSH_PORT }}
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        ARGS: "-rlgoDzvc -i --delete --delete-excluded"
+        REMOTE_HOST: ${{ secrets.SSH_HOST }}
+        REMOTE_USER: ${{ secrets.SSH_USER }}
+        REMOTE_PORT: ${{ secrets.SSH_PORT }}
+        TARGET: ${{ secrets.REMOTE_TARGET }}
+        EXCLUDE: "/node_modules/, /src/, /bin/, /.git/, /.github/, /.vscode/, /.gitignore, /.nvmrc, /package.json, /package-lock.json, /README.md"
 
-    # The copy above doesn't touch W3 Total Cache, so cached pages kept serving
+    # The deploy above doesn't touch W3 Total Cache, so cached pages kept serving
     # the old HTML (and through it the old ?ver= asset URLs) until they expired.
     # "all" also clears minify and the object cache, which is what we want after
-    # a deploy. Same key and host as the copy; the shell grant is still live.
+    # a deploy. Same key and host as the deploy; the shell grant is still live.
     # Plain ssh rather than an action: the repo only allows a short list of
     # actions, and this way no extra third-party code gets the private key.
     # accept-new trusts the host key on first contact, which is no weaker than
-    # the copy step. A failed ssh or wp exits non-zero and fails the step.
+    # the deploy step. A failed ssh or wp exits non-zero and fails the step.
     - name: Flush W3 Total Cache
       timeout-minutes: 5
       env:
@@ -96,9 +91,22 @@ jobs:
         key="$RUNNER_TEMP/deploy_key"
         trap 'rm -f "$key"' EXIT
         install -m 600 /dev/null "$key"
-        # %b like the scp action's echo -e, so a key secret that works there works here
+        # %b so a key secret stored with literal \n still comes out as lines
         printf '%b\n' "$SSH_KEY" > "$key"
         ssh -i "$key" -p "${SSH_PORT:-22}" \
           -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
           -o ConnectTimeout=30 \
           "$SSH_USER@$SSH_HOST" 'cd ~/web && wp w3-total-cache flush all'
+
+    # Fails the run if the homepage errors, or comes back without the theme's
+    # body class or cut off before </html>, which is what a PHP fatal in the
+    # theme looks like. The query string keeps the page cache out of the answer.
+    - name: Check the site still renders
+      run: |
+        page="$RUNNER_TEMP/home.html"
+        curl -fsSL --max-time 60 --retry 3 --retry-delay 10 -o "$page" "https://c4aa.org/?deploy-check=$GITHUB_SHA"
+        grep -q 'wp-child-theme-c4aa-org' "$page"
+        grep -q '</html>' "$page"
+        # Whisper pages are unlisted, and functions.php keeps logged-out visitors
+        # from listing them. An empty list here means that still holds.
+        test "$(curl -fsS --max-time 60 --retry 3 --retry-delay 10 "https://c4aa.org/wp-json/wp/v2/whisper?deploy-check=$GITHUB_SHA")" = "[]"

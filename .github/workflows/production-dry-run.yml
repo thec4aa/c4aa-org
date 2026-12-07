@@ -1,9 +1,9 @@
 name: Production Mirror Dry Run
 
-# Manual only. Builds exactly like the production deploy, then runs the rsync
-# mirror that we intend to switch production to, with --dry-run, so the log
-# shows what would be sent and what would be deleted on the server without
-# changing anything. Uses the same secrets as main.yml.
+# Manual only. Builds exactly like the production deploy, then runs the same
+# rsync mirror as main.yml with --dry-run, so the log shows what a deploy would
+# send and what it would delete on the server without changing anything. Uses
+# the same secrets as main.yml; keep ARGS and EXCLUDE in step with it.
 
 on:
   workflow_dispatch:
@@ -31,7 +31,8 @@ jobs:
       run: npm run prod --if-present
 
     - name: Grant May First shell access
-      uses: baisong/mayfirst-shell-action@v0.1.1
+      # pinned to a commit because this action gets the shell password
+      uses: baisong/mayfirst-shell-action@8c2243d76217a7654d91f103911e8182eab13e97 # v0.1.1
       with:
         comment: "production mirror dry run from GitHub Actions"
         user: ${{ secrets.SSH_USER }}
@@ -39,7 +40,7 @@ jobs:
 
     - name: Rsync dry run against production
       # pinned to a commit because this action gets the private key
-      uses: easingthemes/ssh-deploy@2cc5b27bf3029d0455dd5e09fe02633904031447 # v6.0.3
+      uses: easingthemes/ssh-deploy@2cc5b27bf3029d0455dd5e09fe02633904031447 # same code as v6.0.3
       with:
         SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         ARGS: "-rlgoDzvc -i --delete --delete-excluded --dry-run"
