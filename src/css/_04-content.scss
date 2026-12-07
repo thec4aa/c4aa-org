@@ -133,14 +133,14 @@ article.type-people .entry-content .wp-block-advanced-columns-column__inner figu
 // Strip out the header & footer to keep it simple
 
 @media screen and (min-width: 768px) {
-    .page-id-131055, .page-id-12750, .page-id-10945 {
+    .page-id-12750, .page-id-10945 {
         #site-navigation, .social-navigation, .entry-title {
             display: none;
         }
     }
 }
 
-.page-id-131055, .page-id-12750, .page-id-10945 {
+.page-id-12750, .page-id-10945 {
     .footer-menu-column, .footer-contact {
         visibility: hidden;
     }
