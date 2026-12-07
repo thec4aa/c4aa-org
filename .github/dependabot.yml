@@ -1,0 +1,14 @@
+# Opens a pull request when one of the actions the workflows use has a new
+# release, so a pinned action doesn't go stale without anyone noticing.
+#
+# Before merging one of these: the repo only runs actions on its allow-list
+# (Settings > Actions > General), and entries pinned to a commit there have to
+# be changed to the new commit as well, or the next deploy is refused. Two of
+# the actions receive the May First password or the deploy key, so read what
+# changed in the release first.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
