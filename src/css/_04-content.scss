@@ -319,7 +319,7 @@ input:checked + .frm_switch .frm_slider {
 }
 
 .frm_required {
-    color: var(--color-brandRed);
+    color: var(--color-brandRedText);
 }
 
 .frm_range_container input {
@@ -350,7 +350,7 @@ input:checked + .frm_switch .frm_slider {
 
 .frm_error,
 .frm_error_style {
-    color: var(--color-brandRed);
+    color: var(--color-brandRedText);
     font-weight: bold;
 }
 
