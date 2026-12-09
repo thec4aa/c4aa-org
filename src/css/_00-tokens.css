@@ -79,6 +79,11 @@
 	--color-brandBlue: #27aae1; /* Fallback */
 	--color-brandBlue: hsla(198, 76%, 52%, 1);
 
+	/* Button blues: white text on the first passes as large text (3:1, so
+	   button text is bold and 1.05rem); the second is for blue text on beige. */
+	--color-brandBlueButton: #1d9ed4;
+	--color-brandBlueText: #177ea9;
+
 	--color-brandGreen: #8fb73e; /* Fallback */
 	--color-brandGreen: hsla(80, 49%, 48%, 1);
 

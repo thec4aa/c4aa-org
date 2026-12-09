@@ -56,6 +56,13 @@
         --c4aa-link-on-bg: var(--color-brandRedText);
     }
 
+    // The darker text red is too dark on black (2.9:1); brand red gets 3.85:1,
+    // enough for the big bold link headings these blocks tend to hold.
+    .has-caa-black-background-color,
+    .has-contrast-background-color {
+        --c4aa-link-on-bg: var(--color-brandRed);
+    }
+
     .has-caa-red-background-color,
     .has-red-background-color {
         --c4aa-link-on-bg: var(--color-brandWhite);
@@ -65,7 +72,7 @@
         }
     }
 
-    :is(.has-caa-red-background-color, .has-red-background-color) a:not(.wp-element-button, .wp-block-button__link, .has-link-color a) {
+    :is(.has-caa-red-background-color, .has-red-background-color, .has-caa-black-background-color, .has-contrast-background-color) a:not(.wp-element-button, .wp-block-button__link, .has-link-color a, [class*="is-style-c4aa-clipPath-heading"] a) {
         color: var(--c4aa-link-on-bg);
     }
 }

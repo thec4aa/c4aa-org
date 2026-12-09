@@ -26,7 +26,7 @@ input[type="submit"], /* catch old styles */
 #{mixins.$content} .wp-block-button.is-style-outline .wp-block-button__link {
     border-radius: 1rem;
     font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 700;
     padding: 0.75rem 1rem;
     transition: rotate 50ms ease-out, transform 50ms ease-out, scale 50ms ease-out;
     transform: rotate(-2deg);
@@ -147,10 +147,22 @@ input[type="submit"]:active::before,
 }
 
 
-// if no text color is specified, use Beige
+// if no text color is specified, use White
 #{mixins.$content} .wp-block-button .wp-block-button__link:not(.has-text-color),
 #{mixins.$content} .wp-element-button {
-    color: var(--color-brandBeige);
+    color: var(--color-brandWhite);
+}
+
+// Bold at 1.05rem (18.9px) counts as large text, which only needs 3:1: white
+// on the button blue and on brand red both clear that. A size picked in the
+// editor still wins, but below about 18.7px the button blue no longer passes.
+#{mixins.$content} .wp-block-buttons:not([class*="font-size"]) .wp-block-button__link:not([class*="font-size"]),
+#{mixins.$content} .wp-element-button:not(.wp-block-button__link, .wp-block-file__button, [class*="font-size"]),
+input[type="button"].button,
+input[type="reset"].button,
+input[type="submit"],
+.frm_button_submit {
+    font-size: 1.05rem;
 }
 
 // if no background is specified, use Blue
@@ -161,7 +173,7 @@ input[type="submit"],
 #{mixins.$content} .wp-block-button .wp-block-button__link:not(.has-background),
 #{mixins.$content} .wp-element-button,
 .frm_button_submit {
-    background-color: var(--color-brandBlue);
+    background-color: var(--color-brandBlueButton);
 }
 
 // form buttons have a border - animation doesn't work, but moving on.
@@ -183,7 +195,7 @@ input[type="submit"]:focus,
 #{mixins.$content} .wp-block-button .wp-block-button__link:not(.has-background):focus,
 .frm_button_submit:hover,
 .frm_button_submit:focus {
-    background-color: var(--color-brandBlue);
+    background-color: var(--color-brandBlueButton);
 }
 
 // High Emphasis Buttons
@@ -222,7 +234,7 @@ input[type="submit"]:focus,
 
 /* default text color of the low emphasis button */
 #{mixins.$content} .is-style-low-emphasis-button .wp-block-button__link:not(.has-text-color) {
-    color: var(--color-brandBlue) !important;
+    color: var(--color-brandBlueText) !important;
 }
 
 /* old styles */
