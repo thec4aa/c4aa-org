@@ -60,6 +60,13 @@ details.wp-block-details:first-child, :not(.wp-block-details) + .wp-block-detail
         margin-right: 3rem;
     }
 
+    // A size picked for the whole block in the editor is meant for the title;
+    // answer paragraphs stay at body size (lists and headings size themselves).
+    // A size set on the paragraph itself still wins.
+    & > p {
+        font-size: 1rem;
+    }
+
     & > *:last-child {
         padding-bottom: 3rem;
     }
