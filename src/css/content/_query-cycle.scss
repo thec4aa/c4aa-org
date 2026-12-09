@@ -18,7 +18,7 @@
 .wp-block-query.is-style-cycle-primary ul.wp-block-post-template {
 
     & li.wp-block-post:nth-of-type(4n) div.wp-block-group {
-        @include cycle-colours(var(--color-brandRed), var(--color-brandWhite));
+        @include cycle-colours(var(--color-brandRedText), var(--color-brandWhite));
     }
 
     & li.wp-block-post:nth-of-type(4n-3) div.wp-block-group {
@@ -38,7 +38,7 @@
 .wp-block-query[class*="is-style-cycle-primary-plus"] ul.wp-block-post-template {
 
     & li.wp-block-post:nth-of-type(5n) div.wp-block-group {
-        @include cycle-colours(var(--color-brandRed), var(--color-brandWhite));
+        @include cycle-colours(var(--color-brandRedText), var(--color-brandWhite));
     }
 
     & li.wp-block-post:nth-of-type(5n-4) div.wp-block-group {
@@ -58,14 +58,14 @@
 .wp-block-query.is-style-cycle-primary-plus-blue ul.wp-block-post-template {
 
     & li.wp-block-post:nth-of-type(5n-3) div.wp-block-group {
-        @include cycle-colours(var(--color-brandBlue), var(--color-brandWhite));
+        @include cycle-colours(var(--color-brandBlue), var(--color-brandBlack));
     }
 }
 
 .wp-block-query.is-style-cycle-primary-plus-green ul.wp-block-post-template {
 
     & li.wp-block-post:nth-of-type(5n-3) div.wp-block-group {
-        @include cycle-colours(var(--color-brandGreen), var(--color-brandWhite));
+        @include cycle-colours(var(--color-brandGreen), var(--color-brandBlack));
     }
 }
 

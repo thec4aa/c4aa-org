@@ -53,7 +53,7 @@
 // picked in the editor (.has-link-color) are left alone.
 #{mixins.$content} {
     .has-background {
-        --c4aa-link-on-bg: var(--color-brandRed);
+        --c4aa-link-on-bg: var(--color-brandRedText);
     }
 
     .has-caa-red-background-color,
