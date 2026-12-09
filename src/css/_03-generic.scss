@@ -175,7 +175,7 @@ header h1.entry-title {
 }
 
 .site-header.featured-image .entry-meta {
-    background-color: var(--duotone-foreground);
+    background-color: var(--duotone-foreground, var(--color-brandBlack));
     color: var(--color-brandBeige);
     font-size: 0.75rem;
     font-weight: 500;

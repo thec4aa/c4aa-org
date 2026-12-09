@@ -68,6 +68,12 @@
 	--color-brandGrey: #7B736c; /* Fallback */
 	--color-brandGrey: hsla(28, 6%, 45%, 1);
 
+	/* Darker red and grey that reach 4.5:1: red and grey text on white or
+	   beige, and red behind small white text. The brand values above stay
+	   for everything else (big surfaces, borders, duotone). */
+	--color-brandRedText: #dd0b18;
+	--color-brandGreyText: #766e67;
+
 	/* Secondary Brand Colors */
 
 	--color-brandBlue: #27aae1; /* Fallback */
