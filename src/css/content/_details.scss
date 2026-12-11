@@ -19,7 +19,10 @@ details.wp-block-details:first-child, :not(.wp-block-details) + .wp-block-detail
     & summary {
         // summary at top
         font-family: var(--font-serif);
-        font-weight: 400;
+        // Titles sit at body size in bold, whatever size the block was given in
+        // the editor (600 is the heaviest Zilla Slab we load).
+        font-size: 1rem;
+        font-weight: 600;
         line-height: 1.5;
         padding: 1rem;
         margin: 0;
@@ -60,9 +63,8 @@ details.wp-block-details:first-child, :not(.wp-block-details) + .wp-block-detail
         margin-right: 3rem;
     }
 
-    // A size picked for the whole block in the editor is meant for the title;
-    // answer paragraphs stay at body size (lists and headings size themselves).
-    // A size set on the paragraph itself still wins.
+    // Answer paragraphs also ignore the block-wide size (lists and headings
+    // size themselves). A size set on the paragraph itself still wins.
     & > p {
         font-size: 1rem;
     }
